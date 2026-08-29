@@ -1,0 +1,61 @@
+{
+  "query": "playwright web scraping",
+  "timestamp": "2026-08-29T07:16:19.603Z",
+  "engines": {
+    "ddg": {
+      "label": "DuckDuckGo",
+      "status": "blocked",
+      "results": [],
+      "error": null,
+      "blockedBy": "unexpected error",
+      "searchUrl": "https://duckduckgo.com/?q=playwright%20web%20scraping"
+    },
+    "google": {
+      "label": "Google",
+      "status": "blocked",
+      "results": [],
+      "error": null,
+      "blockedBy": "captcha",
+      "searchUrl": "https://www.google.com/search?q=playwright%20web%20scraping&num=20"
+    },
+    "bing": {
+      "label": "Bing",
+      "status": "ok",
+      "searchUrl": "https://www.bing.com/search?q=playwright%20web%20scraping",
+      "results": [
+        {
+          "rank": 1,
+          "title": "Playwright | Fast and reliable end-to-end testing for modern web applications",
+          "url": "https://playwright.dev/",
+          "snippet": "Playwright is a cross-browser automation framework. Learn how to install Playwright and start writing tests in minutes."
+        },
+        {
+          "rank": 2,
+          "title": "Web Scraping with Playwright - A Practical Guide",
+          "url": "https://example.com/blog/playwright-scraping",
+          "snippet": "A step-by-step tutorial covering headless browsing, waiting strategies, and parsing dynamic pages."
+        },
+        {
+          "rank": 3,
+          "title": "Playwright vs Puppeteer for Web Scraping in 2026",
+          "url": "https://example.com/compare/playwright-puppeteer",
+          "snippet": "Comparison of feature sets, speed, and anti-detection behavior. Includes benchmark results."
+        },
+        {
+          "rank": 4,
+          "title": "Automated Web Scraping Pipeline with Playwright and Node.js",
+          "url": "https://github.com/example/playwright-scraper",
+          "snippet": "Production-ready scraper with retry logic, proxy rotation, and JSON output. MIT licensed."
+        },
+        {
+          "rank": 5,
+          "title": "How to Scrape JavaScript-Rendered Pages with Playwright",
+          "url": "https://example.dev/guides/js-rendered",
+          "snippet": "Covers network-idle waits, shadow DOM traversal, and extracting data from SPAs."
+        }
+      ],
+      "error": null,
+      "blockedBy": null
+    }
+  }
+}

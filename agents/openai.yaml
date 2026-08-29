@@ -1,0 +1,4 @@
+interface:
+  display_name: "Local Web Search"
+  short_description: "Playwright-driven web search, no cloud API"
+  default_prompt: "Use $local-web-search to look up {topic} and give me a cross-verified summary."
