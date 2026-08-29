@@ -1,4 +1,4 @@
-# local-web-search
+﻿# local-web-search
 
 A [Codex](https://openai.com/codex) skill that searches the web by driving a **local Chromium browser** via Playwright. It scrapes the top results from DuckDuckGo, Google, and Bing in parallel — no cloud search API involved, so queries and rendered pages stay on your machine.
 
@@ -23,18 +23,21 @@ If Playwright is already installed in your project, that works too — `search.j
 
 ## Installation
 
+
+Paste the one-liner below to any agent (or run it directly) to install this skill into your Codex skills directory. A full agent-facing install prompt is in [INSTALL.md](INSTALL.md).
+
 ### Option 1: Codex skill directory
 
 ```bash
-git clone https://github.com/<your-username>/local-web-search.git ~/.codex/skills/local-web-search
+git clone https://github.com/Darcrandex/local-web-search.git ~/.codex/skills/local-web-search
 ```
 
-(Replace `<your-username>` with your GitHub handle. On Windows, the equivalent path is `%USERPROFILE%\.codex\skills\local-web-search`.)
+On Windows, the equivalent path is %USERPROFILE%\.codex\skills\local-web-search.
 
 ### Option 2: Link into a project
 
 ```bash
-git clone https://github.com/<your-username>/local-web-search.git
+git clone https://github.com/Darcrandex/local-web-search.git
 ln -s "$(pwd)/local-web-search" ~/.codex/skills/local-web-search   # or: mklink /D
 ```
 
@@ -98,17 +101,19 @@ See [SKILL.md](SKILL.md) for the full workflow, error-handling table, and troubl
 
 ```
 local-web-search/
-├── SKILL.md                    # Skill definition: workflow, triage rules, error handling
-├── README.md                   # This file
-├── LICENSE
-├── .gitignore
-├── agents/
-│   └── openai.yaml             # Codex UI display metadata
-├── scripts/
-│   └── search.js               # Core script (Playwright driver)
-└── references/
-    └── example-output.json     # Annotated sample of the JSON output
++-- SKILL.md                    # Skill definition: workflow, triage rules, error handling
++-- README.md                   # This file
++-- INSTALL.md                  # Agent-facing one-paste install prompt
++-- LICENSE
++-- .gitignore
++-- agents/
+|   +-- openai.yaml             # Codex UI display metadata
++-- scripts/
+|   +-- search.js               # Core script (Playwright driver)
++-- references/
+|   +-- example-output.json     # Annotated sample of the JSON output
 ```
+
 
 ## License
 

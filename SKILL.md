@@ -151,5 +151,3 @@ Keep the summary concise. Cite URLs inline. Do not fabricate details that are no
 - **CAPTCHA loops:** Use `--visible`, let the user solve it manually.
 - **Selector drift:** Search engines change their HTML. If extraction returns 0 results across all engines, open the search URL in a browser, inspect the DOM, and update the `ENGINES` array selectors in `scripts/search.js`.
 - **Bing tracking URLs:** The script automatically decodes Bing's `bing.com/ck/a?...` redirect URLs to the real destination.
-
-Run from the skill root directory (the folder containing SKILL.md):
