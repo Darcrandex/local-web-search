@@ -51,12 +51,12 @@ Options:
 
 | Flag | Default | Description |
 |---|---|---|
-| `--timeout` | 30000 | Per-engine timeout in ms |
-| `--max` | 10 | Max results per engine |
-| `--visible` | off | Show the browser window (useful for CAPTCHA solving or debugging) |
-
-The script outputs a single JSON object to stdout:
-
+| --timeout | 30000 | Per-engine timeout in ms |
+| --max | 10 | Max results per engine |
+| --visible | off | Show the browser window (useful for CAPTCHA solving or debugging) |
+| --lite / --no-lite | on | Enable/disable DuckDuckGo Lite as the first engine |
+| --http / --no-http | on | Enable/disable HTTP fallback (fetch + HTML parse) when all browser engines fail |
+| --no-profile | off | Disable persistent browser profile (.browser-profile); off by default = use profile |
 ```json
 {
   "query": "playwright web scraping",
@@ -100,7 +100,17 @@ The script outputs a single JSON object to stdout:
 | `ok` | Results successfully extracted |
 | `blocked` | CAPTCHA / anti-bot / error page detected |
 | `empty` | Page loaded but no results could be extracted |
-| `error` | Network / timeout / browser launch failure |
+| rror | Network / timeout / browser launch failure |
+
+**Engine list (priority order):**
+
+| Engine | Method | Notes |
+|---|---|---|
+| ddg_lite | Playwright | DuckDuckGo Lite — simplest HTML, least anti-bot (enabled by default) |
+| ddg | Playwright | Full DuckDuckGo |
+| google | Playwright | Google |
+| ing | Playwright | Bing (tracking URLs auto-decoded) |
+| ing_http | fetch + HTML parse | **Fallback** — used automatically when all browser engines are blocked/empty/error |
 
 > **`searchUrl`** — the exact search URL the browser navigated to for that engine. Useful for re-running in a manual browser or debugging selector drift.
 
@@ -151,3 +161,32 @@ Keep the summary concise. Cite URLs inline. Do not fabricate details that are no
 - **CAPTCHA loops:** Use `--visible`, let the user solve it manually.
 - **Selector drift:** Search engines change their HTML. If extraction returns 0 results across all engines, open the search URL in a browser, inspect the DOM, and update the `ENGINES` array selectors in `scripts/search.js`.
 - **Bing tracking URLs:** The script automatically decodes Bing's `bing.com/ck/a?...` redirect URLs to the real destination.
+
+## HTTP Fallback (auto-triggered)
+
+When **all** Playwright-driven engines return `blocked`, `empty`, or `error`, the script automatically falls back to a plain `fetch()` + HTML-parse strategy:
+
+1. Try **Bing** via direct HTTP (`https://www.bing.com/search?q=...`) - most reliable in restricted networks.
+2. If Bing fails, try **DuckDuckGo Lite** via direct HTTP (`https://duckduckgo.com/lite/?q=...`).
+
+The result appears in the JSON as `bing_http` or `ddg_lite_http`. This requires no browser at all - just Node.js `fetch`.
+
+> **Why this helps:** In some network environments (corporate proxies, GFW, etc.) the browser can reach the search page but gets blocked by anti-bot, while a plain HTTP request with a real User-Agent gets through. The fallback covers this case.
+
+## Persistent Browser Profile
+
+By default the script uses `chromium.launchPersistentContext()` with a `./.browser-profile` directory. This preserves cookies, localStorage, and other browser state across runs, making the browser look like a returning user and reducing CAPTCHA hits.
+
+- Disable with `--no-profile` if you want a fresh context every run.
+- The profile directory is safe to delete; it will be recreated on next run.
+
+## Stealth Injection
+
+Before each page load, a small script is injected via `addInitScript()` that overrides common bot-detection points:
+
+- `navigator.webdriver` set to `undefined`
+- `navigator.plugins` set to a non-empty array
+- `navigator.languages` set to `["zh-CN", "en-US", "en"]`
+- `window.chrome.runtime` made present
+
+This does not make the browser invisible, but it removes the most obvious Playwright fingerprint.

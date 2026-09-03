@@ -2,3 +2,6 @@ node_modules/
 *.log
 .DS_Store
 Thumbs.db
+
+# 持久化浏览器配置的本地缓存目录，自动重建
+.browser-profile/

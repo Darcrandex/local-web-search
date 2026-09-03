@@ -1,11 +1,14 @@
-﻿# local-web-search
+# local-web-search
 
 A [Codex](https://openai.com/codex) skill that searches the web by driving a **local Chromium browser** via Playwright. It scrapes the top results from DuckDuckGo, Google, and Bing in parallel — no cloud search API involved, so queries and rendered pages stay on your machine.
 
 ## Features
 
-- **3 search engines**: DuckDuckGo (privacy-first, tried first), Google, Bing — each independently timed and triaged.
+- **4 search engines**: DuckDuckGo Lite (default first), DuckDuckGo, Google, Bing - each independently timed and triaged.
 - **CAPTCHA detection**: per-engine status (`ok` / `blocked` / `empty` / `error`) so the agent knows when to ask a human.
+- **Stealth injection**: overrides `navigator.webdriver`, `plugins`, `languages` to reduce bot detection.
+- **Persistent browser profile**: reuses cookies/localStorage across runs (`.browser-profile` dir) so the browser looks like a returning user.
+- **HTTP fallback** (auto): when all browser engines fail, falls back to `fetch()` + HTML parse (Bing first, DDG Lite second) - no browser needed.
 - **Cross-verification workflow**: SKILL.md instructs the agent to deduplicate, flag multi-engine hits as higher-confidence, and mark single-engine claims explicitly.
 - **No API keys**: just Node.js + Playwright.
 
@@ -13,9 +16,6 @@ A [Codex](https://openai.com/codex) skill that searches the web by driving a **l
 
 - Node.js (any modern version)
 - Playwright + Chromium
-
-```bash
-npm install -g playwright
 npx playwright install chromium
 ```
 
@@ -56,10 +56,9 @@ Options:
 | `--visible` | off | Show the browser window (useful for solving CAPTCHAs manually) |
 | `--timeout` | 30000 | Per-engine timeout in ms |
 | `--max` | 10 | Max results per engine |
-
-Environment variables `SEARCH_TIMEOUT` and `SEARCH_MAX` are also respected.
-
-### Example output
+| `--lite` / `--no-lite` | on | Enable/disable DuckDuckGo Lite as first engine |
+| `--http` / `--no-http` | on | Enable/disable HTTP fallback when all browser engines fail |
+| `--no-profile` | off | Disable persistent browser profile |
 
 ```json
 {
